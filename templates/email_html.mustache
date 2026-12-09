@@ -1,0 +1,74 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template enrol_slxdapproval/email_html
+
+    HTML version of the request notifications, with the same layout as the other e-mails of the platform.
+    Inline styles and tables, for e-mail clients.
+
+    Context variables required for this template:
+    * type - Message type: newrequest, approved, denied or suspended
+    * lang - Language code
+    * color - Brand colour (hex)
+    * sitename - Site name
+    * heading - Title of the e-mail
+    * body - Plain text body
+    * paragraphs - Paragraphs of the body: text
+    * hasbutton - Whether there is an action button
+    * buttonurl - URL of the action button
+    * buttontext - Label of the action button
+    * footer - Footer HTML
+    * footertext - Footer as plain text
+    * request - Data of the request: user, course, comment, reason, status
+
+    Example context (json):
+    {
+        "type": "approved",
+        "lang": "en",
+        "color": "#0f6cbf",
+        "sitename": "Example organisation",
+        "heading": "Request approved",
+        "body": "Hello Ana García,\n\nYour request for a place in the course \"Example course\" has been approved.",
+        "paragraphs": [{"text": "Hello Ana García,"},
+            {"text": "Your request for a place in the course \"Example course\" has been approved."}],
+        "hasbutton": true,
+        "buttonurl": "https://example.com/course/view.php?id=2",
+        "buttontext": "Go to the course",
+        "footer": "You are receiving this message because you requested a place in \"Example course\".",
+        "footertext": "You are receiving this message because you requested a place in \"Example course\".",
+        "request": {"user": "Ana García", "course": "Example course", "comment": "-", "reason": "-", "status": "approved"}
+    }
+}}
+<div lang="{{lang}}" style="margin:0;padding:24px 0;background-color:#f3f4f6;font-family:Arial,Helvetica,sans-serif;color:#1f2937;">
+<table role="presentation" style="width:100%;border:0;border-spacing:0;border-collapse:collapse;">
+<tr><td style="padding:0 12px;text-align:center;">
+<table role="presentation" style="width:100%;max-width:600px;margin:0 auto;text-align:left;border:0;border-spacing:0;border-collapse:collapse;background-color:#ffffff;border-radius:8px;overflow:hidden;">
+<tr><td style="background-color:{{color}};padding:20px 32px;color:#ffffff;font-size:15px;font-weight:bold;letter-spacing:0.3px;">{{sitename}}</td></tr>
+<tr><td style="padding:32px 32px 8px 32px;">
+<h1 style="margin:0 0 16px 0;font-size:22px;line-height:1.3;color:{{color}};">{{heading}}</h1>
+<div style="font-size:16px;line-height:1.6;color:#1f2937;">{{#paragraphs}}<p>{{text}}</p>{{/paragraphs}}</div>
+</td></tr>
+{{#hasbutton}}
+<tr><td style="padding:8px 32px 32px 32px;">
+<a href="{{buttonurl}}" style="display:inline-block;background-color:{{color}};color:#ffffff;text-decoration:none;font-size:16px;font-weight:bold;padding:12px 28px;border-radius:6px;">{{buttontext}}</a>
+</td></tr>
+{{/hasbutton}}
+<tr><td style="padding:20px 32px;background-color:#f9fafb;border-top:1px solid #e5e7eb;font-size:13px;line-height:1.5;color:#4b5563;">{{{footer}}}</td></tr>
+</table>
+</td></tr>
+</table>
+</div>

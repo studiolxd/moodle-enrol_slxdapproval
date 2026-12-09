@@ -1,0 +1,64 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template enrol_slxdapproval/counts_report
+
+    Table of the report: number of requests by course and state, each figure linked to the filtered list.
+
+    Context variables required for this template:
+    * statuses - State columns: name
+    * rows - Courses: coursename (HTML), figures (n, url), total (n, url)
+    * totals - Totals by state: n
+    * total - Total of requests
+
+    Example context (json):
+    {
+        "statuses": [{"name": "Pending"}, {"name": "Approved"}],
+        "rows": [{
+            "coursename": "Example course",
+            "figures": [{"n": 2, "url": "https://example.com/enrol/slxdapproval/manage.php?courseid=2&status=0"},
+                {"n": 0, "url": null}],
+            "total": {"n": 2, "url": "https://example.com/enrol/slxdapproval/manage.php?courseid=2"}
+        }],
+        "totals": [{"n": 2}, {"n": 0}],
+        "total": 2
+    }
+}}
+<div class="table-responsive"><table class="generaltable table-sm">
+<thead>
+<tr>
+<th class="header" scope="col">{{#str}} course {{/str}}</th>
+{{#statuses}}<th class="header" scope="col">{{name}}</th>{{/statuses}}
+<th class="header lastcol" scope="col">{{#str}} total {{/str}}</th>
+</tr>
+</thead>
+<tbody>
+{{#rows}}
+<tr>
+<td class="cell">{{{coursename}}}</td>
+{{#figures}}<td class="cell">{{#url}}<a href="{{url}}">{{n}}</a>{{/url}}{{^url}}{{n}}{{/url}}</td>{{/figures}}
+{{#total}}<td class="cell lastcol"><strong>{{#url}}<a href="{{url}}">{{n}}</a>{{/url}}{{^url}}{{n}}{{/url}}</strong></td>{{/total}}
+</tr>
+{{/rows}}
+<tr class="lastrow">
+<td class="cell"><strong>{{#str}} total {{/str}}</strong></td>
+{{#totals}}<td class="cell"><strong>{{n}}</strong></td>{{/totals}}
+<td class="cell lastcol"><strong>{{total}}</strong></td>
+</tr>
+</tbody>
+</table>
+</div>

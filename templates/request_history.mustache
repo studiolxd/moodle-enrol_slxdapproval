@@ -1,0 +1,85 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template enrol_slxdapproval/request_history
+
+    Summary of a request and the history of its state changes, with the button back to the list.
+
+    Context variables required for this template:
+    * fullname - Applicant
+    * email - E-mail of the applicant
+    * coursename - Course (HTML)
+    * status - Current state (enrol_slxdapproval/status_badge)
+    * timecreated - Date of the request
+    * comment - Comment of the applicant
+    * logs - State changes: date, hasoldstatus, oldstatus, newstatus, actor, note
+    * backbutton - Context of core/single_button
+
+    Example context (json):
+    {
+        "fullname": "Ana García",
+        "email": "ana@example.com",
+        "coursename": "Example course",
+        "status": {"status": 1, "name": "Approved", "classes": "bg-success"},
+        "timecreated": "Saturday, 3 October 2026, 10:00",
+        "comment": "",
+        "logs": [
+            {"date": "3/10/26, 10:00", "hasoldstatus": false, "newstatus": {"status": 0, "name": "Pending",
+                "classes": "bg-warning text-dark"}, "actor": "Ana García", "note": ""},
+            {"date": "4/10/26, 09:00", "hasoldstatus": true, "oldstatus": {"status": 0, "name": "Pending",
+                "classes": "bg-warning text-dark"}, "newstatus": {"status": 1, "name": "Approved", "classes": "bg-success"},
+                "actor": "Validator", "note": ""}
+        ],
+        "backbutton": {"id": "single_button1", "method": "get", "url": "https://example.com/enrol/slxdapproval/manage.php",
+            "label": "Back", "classes": "singlebutton", "primary": false, "params": []}
+    }
+}}
+<div class="table-responsive"><table class="generaltable table-sm w-auto">
+<tbody>
+<tr><td class="cell">{{#str}} col_fullname, enrol_slxdapproval {{/str}}</td><td class="cell lastcol">{{fullname}} ({{email}})</td></tr>
+<tr><td class="cell">{{#str}} course {{/str}}</td><td class="cell lastcol">{{{coursename}}}</td></tr>
+<tr><td class="cell">{{#str}} col_status, enrol_slxdapproval {{/str}}</td><td class="cell lastcol">{{#status}}{{> enrol_slxdapproval/status_badge}}{{/status}}</td></tr>
+<tr><td class="cell">{{#str}} col_timecreated, enrol_slxdapproval {{/str}}</td><td class="cell lastcol">{{timecreated}}</td></tr>
+<tr class="lastrow"><td class="cell">{{#str}} col_applicantcomment, enrol_slxdapproval {{/str}}</td><td class="cell lastcol">{{comment}}</td></tr>
+</tbody>
+</table>
+</div>
+<h3>{{#str}} statushistory, enrol_slxdapproval {{/str}}</h3>
+<div class="table-responsive"><table class="generaltable table-sm">
+<thead>
+<tr>
+<th class="header" scope="col">{{#str}} date {{/str}}</th>
+<th class="header" scope="col">{{#str}} col_oldstatus, enrol_slxdapproval {{/str}}</th>
+<th class="header" scope="col">{{#str}} col_newstatus, enrol_slxdapproval {{/str}}</th>
+<th class="header" scope="col">{{#str}} col_actor, enrol_slxdapproval {{/str}}</th>
+<th class="header lastcol" scope="col">{{#str}} col_note, enrol_slxdapproval {{/str}}</th>
+</tr>
+</thead>
+<tbody>
+{{#logs}}
+<tr>
+<td class="cell">{{date}}</td>
+<td class="cell">{{#hasoldstatus}}{{#oldstatus}}{{> enrol_slxdapproval/status_badge}}{{/oldstatus}}{{/hasoldstatus}}{{^hasoldstatus}}-{{/hasoldstatus}}</td>
+<td class="cell">{{#newstatus}}{{> enrol_slxdapproval/status_badge}}{{/newstatus}}</td>
+<td class="cell">{{actor}}</td>
+<td class="cell lastcol">{{note}}</td>
+</tr>
+{{/logs}}
+</tbody>
+</table>
+</div>
+{{#backbutton}}{{> core/single_button}}{{/backbutton}}

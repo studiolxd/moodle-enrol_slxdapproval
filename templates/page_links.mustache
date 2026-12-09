@@ -1,0 +1,40 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template enrol_slxdapproval/page_links
+
+    Introduction of a management page: optional description and links to the related pages.
+
+    Context variables required for this template:
+    * hasdescription - Whether there is a description
+    * description - Description (HTML of a language string)
+    * haslinks - Whether there are links
+    * links - List of links: url, text, first
+
+    Example context (json):
+    {
+        "hasdescription": true,
+        "description": "Number of requests by course and state.",
+        "haslinks": true,
+        "links": [
+            {"url": "https://example.com/enrol/slxdapproval/report.php", "text": "Report", "first": true},
+            {"url": "https://example.com/enrol/slxdapproval/manage.php", "text": "All courses", "first": false}
+        ]
+    }
+}}
+{{#hasdescription}}<p>{{{description}}}</p>{{/hasdescription}}
+{{#haslinks}}<div class="mb-3">{{#links}}{{^first}} · {{/first}}<a href="{{url}}">{{text}}</a>{{/links}}</div>{{/haslinks}}

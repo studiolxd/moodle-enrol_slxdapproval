@@ -1,0 +1,48 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template enrol_slxdapproval/email_text
+
+    Plain text version of the request notifications. Same context as enrol_slxdapproval/email_html;
+    values are not escaped because the output is plain text.
+
+    Context variables required for this template:
+    * paragraphs - Paragraphs of the body: text
+    * hasbutton - Whether there is an action button
+    * buttonurl - URL of the action button
+    * buttontext - Label of the action button
+    * footertext - Footer as plain text
+
+    Example context (json):
+    {
+        "paragraphs": [{"text": "Hello Ana García,"},
+            {"text": "Your request for a place in the course \"Example course\" has been approved."}],
+        "hasbutton": true,
+        "buttonurl": "https://example.com/course/view.php?id=2",
+        "buttontext": "Go to the course",
+        "footertext": "You are receiving this message because you requested a place in \"Example course\"."
+    }
+}}
+{{#paragraphs}}
+{{{text}}}
+
+{{/paragraphs}}
+{{#hasbutton}}
+{{{buttontext}}}: {{{buttonurl}}}
+
+{{/hasbutton}}
+{{{footertext}}}

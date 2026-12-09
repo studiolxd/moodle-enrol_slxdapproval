@@ -1,0 +1,38 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template enrol_slxdapproval/request_widget
+
+    Body of the request block of the enrolment page: course message, introduction and request form.
+
+    Context variables required for this template:
+    * hasmessage - Whether the course has a message for the applicants
+    * message - Message of the course (formatted HTML)
+    * intro - Introduction (language string, may contain HTML)
+    * form - HTML of the request form
+
+    Example context (json):
+    {
+        "hasmessage": true,
+        "message": "<p>Places are limited.</p>",
+        "intro": "The organisation will validate your request. You will receive a notification with the decision.",
+        "form": "<form></form>"
+    }
+}}
+{{#hasmessage}}<div class="enrol_slxdapproval_message mb-3">{{{message}}}</div>{{/hasmessage}}
+<p>{{{intro}}}</p>
+{{{form}}}

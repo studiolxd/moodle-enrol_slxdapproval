@@ -1,0 +1,125 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template enrol_slxdapproval/requests_table
+
+    Table of the requests list and, for the users that can decide them, the bulk decision form.
+
+    Context variables required for this template:
+    * canmanage - The user can decide the requests (checkboxes and bulk form)
+    * sitemode - Site mode: shows the course column
+    * showstaff - Shows the staff column
+    * action - Target of the bulk form
+    * sesskey - Session key
+    * rows - Requests: id, fullname, email, nationalid, accesstype, staff, courseurl, coursename (HTML),
+      timecreated, comment, status (enrol_slxdapproval/status_badge), decided, decidedby, timedecided, reason, historyurl
+    * actions - Bulk actions: value, name
+    * pagingbar - HTML of the paging bar
+
+    Example context (json):
+    {
+        "canmanage": true,
+        "sitemode": true,
+        "showstaff": true,
+        "action": "https://example.com/enrol/slxdapproval/manage.php",
+        "sesskey": "abc123",
+        "rows": [{
+            "id": 7,
+            "fullname": "Ana García",
+            "email": "ana@example.com",
+            "nationalid": "00000000T",
+            "accesstype": "Learner",
+            "staff": false,
+            "courseurl": "https://example.com/enrol/slxdapproval/manage.php?courseid=2",
+            "coursename": "Example course",
+            "timecreated": "3/10/26, 10:00",
+            "comment": "I am interested in this course.",
+            "status": {"status": 2, "name": "Denied", "classes": "bg-danger"},
+            "decided": true,
+            "decidedby": "Validator",
+            "timedecided": "4/10/26, 09:00",
+            "reason": "The requirements are not met.",
+            "historyurl": "https://example.com/enrol/slxdapproval/history.php?id=7"
+        }],
+        "actions": [{"value": "approve", "name": "Approve"}, {"value": "deny", "name": "Deny"}],
+        "pagingbar": ""
+    }
+}}
+{{#canmanage}}<form method="post" action="{{action}}" id="enrol_slxdapproval_bulkform"><input type="hidden" name="sesskey" value="{{sesskey}}">{{/canmanage}}
+<div class="table-responsive"><table class="generaltable table-sm enrol_slxdapproval_requests">
+<thead>
+<tr>
+{{#canmanage}}<th class="header" scope="col"><input id="enrol_slxdapproval_selectall" title="{{#cleanstr}} selectall {{/cleanstr}}" type="checkbox" value="1" name="selectall"></th>{{/canmanage}}
+<th class="header" scope="col">{{#str}} col_fullname, enrol_slxdapproval {{/str}}</th>
+<th class="header" scope="col">{{#str}} col_nationalid, enrol_slxdapproval {{/str}}</th>
+<th class="header" scope="col">{{#str}} col_accesstype, enrol_slxdapproval {{/str}}</th>
+{{#showstaff}}<th class="header" scope="col">{{#str}} col_staff, enrol_slxdapproval {{/str}}</th>{{/showstaff}}
+{{#sitemode}}<th class="header" scope="col">{{#str}} course {{/str}}</th>{{/sitemode}}
+<th class="header" scope="col">{{#str}} col_timecreated, enrol_slxdapproval {{/str}}</th>
+<th class="header" scope="col">{{#str}} col_applicantcomment, enrol_slxdapproval {{/str}}</th>
+<th class="header" scope="col">{{#str}} col_status, enrol_slxdapproval {{/str}}</th>
+<th class="header" scope="col">{{#str}} lastdecision, enrol_slxdapproval {{/str}}</th>
+<td class="header lastcol"></td>
+</tr>
+</thead>
+<tbody>
+{{#rows}}
+<tr>
+{{#canmanage}}<td class="cell"><input class="enrol_slxdapproval_select" title="{{#cleanstr}} select {{/cleanstr}}" type="checkbox" value="{{id}}" name="requestids[]"></td>{{/canmanage}}
+<td class="cell"><strong>{{fullname}}</strong><br><span class="small text-muted">{{email}}</span></td>
+<td class="cell">{{nationalid}}</td>
+<td class="cell">{{accesstype}}</td>
+{{#showstaff}}<td class="cell">{{#staff}}<span class="badge bg-success">{{#str}} yes {{/str}}</span>{{/staff}}{{^staff}}<span class="badge bg-light text-dark border">{{#str}} no {{/str}}</span>{{/staff}}</td>{{/showstaff}}
+{{#sitemode}}<td class="cell"><a href="{{courseurl}}">{{{coursename}}}</a></td>{{/sitemode}}
+<td class="cell">{{timecreated}}</td>
+<td class="cell">{{comment}}</td>
+<td class="cell">{{#status}}{{> enrol_slxdapproval/status_badge}}{{/status}}</td>
+<td class="cell">{{#decided}}{{decidedby}}<br><span class="small text-muted">{{timedecided}}</span>{{#reason}}<div class="small">{{reason}}</div>{{/reason}}{{/decided}}</td>
+<td class="cell lastcol"><a href="{{historyurl}}">{{#str}} history, enrol_slxdapproval {{/str}}</a></td>
+</tr>
+{{/rows}}
+</tbody>
+</table>
+</div>
+{{{pagingbar}}}
+{{#canmanage}}
+<div class="card card-body mb-3">
+    <h4 class="h5">{{#str}} bulkactions, enrol_slxdapproval {{/str}}</h4>
+    <p class="small text-muted">{{#str}} bulkactions_help, enrol_slxdapproval {{/str}}</p>
+    <div class="mb-2">
+        <label class="me-2" for="enrol_slxdapproval_bulkaction">{{#str}} action {{/str}}</label>
+        <select id="enrol_slxdapproval_bulkaction" class="select form-select menubulkaction" name="bulkaction">
+            <option selected="selected" value="">{{#str}} chooseaction, enrol_slxdapproval {{/str}}</option>
+            {{#actions}}<option value="{{value}}">{{name}}</option>{{/actions}}
+        </select>
+    </div>
+    <div class="mb-2">
+        <label class="d-block" for="enrol_slxdapproval_reason">{{#str}} reason, enrol_slxdapproval {{/str}}</label>
+        <textarea name="reason" id="enrol_slxdapproval_reason" rows="3" cols="60" class="form-control" maxlength="1000"></textarea>
+    </div>
+    <input type="submit" class="btn btn-primary" value="{{#cleanstr}} applyaction, enrol_slxdapproval {{/cleanstr}}">
+</div>
+</form>
+{{/canmanage}}
+{{#js}}
+    var all = document.getElementById('enrol_slxdapproval_selectall');
+    if (all) {
+        all.addEventListener('change', function() {
+            document.querySelectorAll('.enrol_slxdapproval_select').forEach(function(cb) { cb.checked = all.checked; });
+        });
+    }
+{{/js}}
