@@ -23,6 +23,8 @@
     * canmanage - The user can decide the requests (checkboxes and bulk form)
     * sitemode - Site mode: shows the course column
     * showstaff - Shows the staff column
+    * idfield - Name of the identity profile field column; empty hides it
+    * accessfield - Name of the additional profile field column; empty hides it
     * action - Target of the bulk form
     * sesskey - Session key
     * rows - Requests: id, fullname, email, nationalid, accesstype, staff, courseurl, coursename (HTML),
@@ -35,6 +37,8 @@
         "canmanage": true,
         "sitemode": true,
         "showstaff": true,
+        "idfield": "National ID",
+        "accessfield": "Access type",
         "action": "https://example.com/enrol/slxdapproval/manage.php",
         "sesskey": "abc123",
         "rows": [{
@@ -65,8 +69,8 @@
 <tr>
 {{#canmanage}}<th class="header" scope="col"><input id="enrol_slxdapproval_selectall" title="{{#cleanstr}} selectall {{/cleanstr}}" type="checkbox" value="1" name="selectall"></th>{{/canmanage}}
 <th class="header" scope="col">{{#str}} col_fullname, enrol_slxdapproval {{/str}}</th>
-<th class="header" scope="col">{{#str}} col_nationalid, enrol_slxdapproval {{/str}}</th>
-<th class="header" scope="col">{{#str}} col_accesstype, enrol_slxdapproval {{/str}}</th>
+{{#idfield}}<th class="header" scope="col">{{idfield}}</th>{{/idfield}}
+{{#accessfield}}<th class="header" scope="col">{{accessfield}}</th>{{/accessfield}}
 {{#showstaff}}<th class="header" scope="col">{{#str}} col_staff, enrol_slxdapproval {{/str}}</th>{{/showstaff}}
 {{#sitemode}}<th class="header" scope="col">{{#str}} course {{/str}}</th>{{/sitemode}}
 <th class="header" scope="col">{{#str}} col_timecreated, enrol_slxdapproval {{/str}}</th>
@@ -81,8 +85,8 @@
 <tr>
 {{#canmanage}}<td class="cell"><input class="enrol_slxdapproval_select" title="{{#cleanstr}} select {{/cleanstr}}" type="checkbox" value="{{id}}" name="requestids[]"></td>{{/canmanage}}
 <td class="cell"><strong>{{fullname}}</strong><br><span class="small text-muted">{{email}}</span></td>
-<td class="cell">{{nationalid}}</td>
-<td class="cell">{{accesstype}}</td>
+{{#idfield}}<td class="cell">{{nationalid}}</td>{{/idfield}}
+{{#accessfield}}<td class="cell">{{accesstype}}</td>{{/accessfield}}
 {{#showstaff}}<td class="cell">{{#staff}}<span class="badge bg-success">{{#str}} yes {{/str}}</span>{{/staff}}{{^staff}}<span class="badge bg-light text-dark border">{{#str}} no {{/str}}</span>{{/staff}}</td>{{/showstaff}}
 {{#sitemode}}<td class="cell"><a href="{{courseurl}}">{{{coursename}}}</a></td>{{/sitemode}}
 <td class="cell">{{timecreated}}</td>

@@ -779,13 +779,20 @@ class request {
         if (!empty($filters['search'])) {
             $search = '%' . $DB->sql_like_escape(trim($filters['search'])) . '%';
             $fullname = $DB->sql_fullname('u.firstname', 'u.lastname');
-            $where[] = '(' . $DB->sql_like($fullname, ':s1', false, false) . ' OR ' .
-                $DB->sql_like('u.email', ':s2', false, false) . ' OR EXISTS (
-                    SELECT 1 FROM {user_info_data} sd JOIN {user_info_field} sf ON sf.id = sd.fieldid
-                     WHERE sd.userid = u.id AND sf.shortname = :s3field AND ' .
-                    $DB->sql_like('sd.data', ':s3', false, false) . '))';
-            $params += ['s1' => $search, 's2' => $search, 's3' => $search,
-                's3field' => self::get_setting('nationalidfield', 'nationalid')];
+            $conditions = [
+                $DB->sql_like($fullname, ':s1', false, false),
+                $DB->sql_like('u.email', ':s2', false, false),
+            ];
+            $params += ['s1' => $search, 's2' => $search];
+            // The identity profile field is searched too, when one is configured.
+            $idfield = self::get_profile_field('nationalidfield');
+            if ($idfield) {
+                $conditions[] = 'EXISTS (SELECT 1 FROM {user_info_data} sd
+                                          WHERE sd.userid = u.id AND sd.fieldid = :s3field AND ' .
+                    $DB->sql_like('sd.data', ':s3', false, false) . ')';
+                $params += ['s3' => $search, 's3field' => $idfield->id];
+            }
+            $where[] = '(' . implode(' OR ', $conditions) . ')';
         }
         $sql = "FROM {enrol_slxdapproval_req} r
                 JOIN {user} u ON u.id = r.userid
@@ -807,6 +814,21 @@ class request {
     }
 
     /**
+     * Custom profile field shown to the validators next to each request, named in a plugin setting.
+     *
+     * @param string $setting nationalidfield (identity field, also searched) or accesstypefield (additional field)
+     * @return stdClass|null id, shortname and name of the field; null when the setting is empty or names no field
+     */
+    public static function get_profile_field(string $setting): ?stdClass {
+        global $DB;
+        $shortname = trim((string) get_config('enrol_slxdapproval', $setting));
+        if ($shortname === '') {
+            return null;
+        }
+        return $DB->get_record('user_info_field', ['shortname' => $shortname], 'id, shortname, name') ?: null;
+    }
+
+    /**
      * ID number of the cohort that identifies the staff of the organisation (setting staffcohort).
      *
      * @return string Empty if no staff cohort is configured.
@@ -819,7 +841,8 @@ class request {
      * Requests matching the filters, with the applicant data the validator needs.
      *
      * Each row has the request fields plus coursefullname, courseshortname, the user name fields, email,
-     * nationalid, accesstype and staff (1 if member of the staff cohort, always 0 if none is configured).
+     * nationalid and accesstype (the configured profile fields, null when not configured) and staff
+     * (1 if member of the staff cohort, always 0 if none is configured).
      *
      * @param array $filters
      * @param int $limitfrom
@@ -838,18 +861,24 @@ class request {
                          WHERE cm.userid = u.id AND ch.idnumber = :cohortidnumber) AS staff';
             $params['cohortidnumber'] = $staffcohort;
         }
+        // The profile fields shown to the validators; NULL when the setting is empty.
+        $fieldsql = [];
+        foreach (['nationalid' => 'nationalidfield', 'accesstype' => 'accesstypefield'] as $alias => $setting) {
+            $field = self::get_profile_field($setting);
+            if (!$field) {
+                $fieldsql[] = "NULL AS $alias";
+                continue;
+            }
+            $fieldsql[] = "(SELECT d_$alias.data FROM {user_info_data} d_$alias
+                             WHERE d_$alias.userid = u.id AND d_$alias.fieldid = :field_$alias) AS $alias";
+            $params['field_' . $alias] = $field->id;
+        }
+        $fieldsql = implode(', ', $fieldsql);
         $sql = "SELECT r.*, c.fullname AS coursefullname, c.shortname AS courseshortname, u.email $namefields,
-                       (SELECT d1.data FROM {user_info_data} d1 JOIN {user_info_field} f1 ON f1.id = d1.fieldid
-                         WHERE d1.userid = u.id AND f1.shortname = :nidfield) AS nationalid,
-                       (SELECT d2.data FROM {user_info_data} d2 JOIN {user_info_field} f2 ON f2.id = d2.fieldid
-                         WHERE d2.userid = u.id AND f2.shortname = :accfield) AS accesstype,
+                       $fieldsql,
                        $staffsql
                 $from
               ORDER BY r.timecreated DESC, r.id DESC";
-        $params += [
-            'nidfield' => self::get_setting('nationalidfield', 'nationalid'),
-            'accfield' => self::get_setting('accesstypefield', 'accesstype'),
-        ];
         $records = $DB->get_records_sql($sql, $params, $limitfrom, $limitnum);
         return array_map([self::class, 'normalise'], $records);
     }

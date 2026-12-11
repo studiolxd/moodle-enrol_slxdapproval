@@ -46,14 +46,14 @@ if ($ADMIN->fulltree) {
         'enrol_slxdapproval/nationalidfield',
         get_string('nationalidfield', 'enrol_slxdapproval'),
         get_string('nationalidfield_desc', 'enrol_slxdapproval'),
-        'nationalid',
+        '',
         PARAM_ALPHANUMEXT
     ));
     $settings->add(new admin_setting_configtext(
         'enrol_slxdapproval/accesstypefield',
         get_string('accesstypefield', 'enrol_slxdapproval'),
         get_string('accesstypefield_desc', 'enrol_slxdapproval'),
-        'accesstype',
+        '',
         PARAM_ALPHANUMEXT
     ));
     $settings->add(new admin_setting_configtext(

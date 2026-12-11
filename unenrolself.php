@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Voluntary unenrolment from a course enrolled through enrolment upon approval.
+ * Voluntary unenrolment from a course enrolled through enrolment by request and approval.
  *
  * @package    enrol_slxdapproval
  * @copyright  2026 Studio LXD

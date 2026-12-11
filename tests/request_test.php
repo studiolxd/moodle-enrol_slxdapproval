@@ -341,6 +341,8 @@ final class request_test extends \advanced_testcase {
         $generator = $this->getDataGenerator();
         $generator->create_custom_profile_field(['shortname' => 'nationalid', 'name' => 'DNI', 'datatype' => 'text']);
         $generator->create_custom_profile_field(['shortname' => 'accesstype', 'name' => 'Accede como', 'datatype' => 'text']);
+        set_config('nationalidfield', 'nationalid', 'enrol_slxdapproval');
+        set_config('accesstypefield', 'accesstype', 'enrol_slxdapproval');
         $cohort = $generator->create_cohort(['idnumber' => 'staff']);
 
         [$course1, $instance1] = $this->create_course_with_instance();
@@ -402,6 +404,21 @@ final class request_test extends \advanced_testcase {
         // The national id field used by the search and the listing can be configured.
         set_config('nationalidfield', 'accesstype', 'enrol_slxdapproval');
         $this->assertSame(2, request::count_requests(['search' => 'organisation']));
+
+        // Without profile fields configured (the default), the columns are empty and only name and email are searched.
+        set_config('nationalidfield', '', 'enrol_slxdapproval');
+        set_config('accesstypefield', '', 'enrol_slxdapproval');
+        $this->assertNull(request::get_profile_field('nationalidfield'));
+        $this->assertSame(0, request::count_requests(['search' => '5678Z']));
+        $rows = request::get_requests(['courseid' => $course1->id, 'search' => 'Ana']);
+        $row = reset($rows);
+        $this->assertNull($row->nationalid);
+        $this->assertNull($row->accesstype);
+
+        // A setting that names no profile field behaves as an empty one.
+        set_config('nationalidfield', 'missing', 'enrol_slxdapproval');
+        $this->assertNull(request::get_profile_field('nationalidfield'));
+        $this->assertSame(0, request::count_requests(['search' => '5678Z']));
     }
 
     /**

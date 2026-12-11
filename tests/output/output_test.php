@@ -145,6 +145,9 @@ final class output_test extends \advanced_testcase {
         $data = $table->export_for_template($this->renderer());
         $this->assertCount(3, $data['rows']);
         $this->assertFalse($data['showstaff']);
+        // No profile fields configured: their columns are hidden.
+        $this->assertSame('', $data['idfield']);
+        $this->assertSame('', $data['accessfield']);
         $this->assertCount(count(request::get_action_names()), $data['actions']);
         $byid = array_column($data['rows'], null, 'id');
         $denied = $byid[$requests['denied']->id];

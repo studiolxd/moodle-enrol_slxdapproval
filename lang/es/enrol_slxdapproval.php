@@ -24,8 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['accesstypefield'] = 'Campo de perfil «Acceso como»';
-$string['accesstypefield_desc'] = 'Nombre corto del campo de perfil donde la persona declara cómo accede a la plataforma (por ejemplo, ciudadanía / personal de la organización).';
+$string['accesstypefield'] = 'Campo de perfil adicional';
+$string['accesstypefield_desc'] = 'Nombre corto de otro campo de perfil personalizado que se muestra a las personas validadoras, por ejemplo cómo accede la persona a la plataforma. Déjalo vacío para ocultar la columna.';
 $string['action_approve'] = 'Aprobar';
 $string['action_deny'] = 'Denegar';
 $string['action_review'] = 'Marcar «En revisión»';
@@ -48,7 +48,6 @@ $string['bulkactions_help'] = 'Marca una o varias solicitudes en la tabla, elige
 $string['bulkdone'] = 'Solicitudes actualizadas: {$a}.';
 $string['chooseaction'] = 'Elige...';
 $string['closed'] = 'El plazo de solicitud de este curso terminó el {$a}.';
-$string['col_accesstype'] = 'Accede como';
 $string['col_actor'] = 'Realizado por';
 $string['col_applicantcomment'] = 'Comentario de la persona solicitante';
 $string['col_course'] = 'Curso';
@@ -58,7 +57,6 @@ $string['col_decidedby'] = 'Decidido por';
 $string['col_email'] = 'Correo electrónico';
 $string['col_fullname'] = 'Persona solicitante';
 $string['col_id'] = 'N.º de solicitud';
-$string['col_nationalid'] = 'DNI/NIE';
 $string['col_newstatus'] = 'Estado nuevo';
 $string['col_note'] = 'Motivo / nota';
 $string['col_oldstatus'] = 'Estado anterior';
@@ -134,8 +132,8 @@ $string['maxplaces_help'] = 'Número máximo de personas matriculadas con este m
 $string['maxplaceserror'] = 'El número de plazas no puede ser negativo.';
 $string['messageprovider:newrequest'] = 'Nueva solicitud de matrícula pendiente de validar';
 $string['messageprovider:requestdecision'] = 'Decisión sobre mi solicitud de matrícula';
-$string['nationalidfield'] = 'Campo de perfil del DNI/NIE';
-$string['nationalidfield_desc'] = 'Nombre corto del campo de perfil con el DNI/NIE.';
+$string['nationalidfield'] = 'Campo de perfil de identificación';
+$string['nationalidfield_desc'] = 'Nombre corto de un campo de perfil personalizado que se muestra a las personas validadoras junto a cada solicitud y que entra en la búsqueda, por ejemplo el DNI/NIE. Déjalo vacío para ocultar la columna.';
 $string['newrequestbody'] = '{$a->user} ha solicitado plaza en el curso «{$a->course}».
 
 Comentario: {$a->comment}';

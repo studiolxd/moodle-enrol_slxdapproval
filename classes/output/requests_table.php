@@ -91,6 +91,12 @@ class requests_table implements \renderable, \templatable {
                 'historyurl' => (new moodle_url('/enrol/slxdapproval/history.php', ['id' => $r->id]))->out(false),
             ];
         }
+        // The profile field columns are shown only when the field is configured, under the field's own name.
+        $fieldnames = [];
+        foreach (['idfield' => 'nationalidfield', 'accessfield' => 'accesstypefield'] as $key => $setting) {
+            $field = request::get_profile_field($setting);
+            $fieldnames[$key] = $field ? format_string($field->name, true, ['context' => \context_system::instance()]) : '';
+        }
         $actions = [];
         foreach (request::get_action_names() as $value => $name) {
             $actions[] = ['value' => $value, 'name' => $name];
@@ -100,6 +106,8 @@ class requests_table implements \renderable, \templatable {
             'sitemode' => $this->sitemode,
             // The staff column is only shown when a staff cohort is configured.
             'showstaff' => request::get_staff_cohort() !== '',
+            'idfield' => $fieldnames['idfield'],
+            'accessfield' => $fieldnames['accessfield'],
             'action' => $this->action->out(false),
             'sesskey' => sesskey(),
             'rows' => $rows,

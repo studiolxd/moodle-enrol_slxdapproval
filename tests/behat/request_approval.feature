@@ -17,7 +17,7 @@ Feature: Users request a place in a course and the organisation validates the re
       | validator | manager | System       |           |
     And I enable "slxdapproval" "enrol" plugin
     And I log in as "admin"
-    And I add "Enrolment upon approval" enrolment method in "Course 1" with:
+    And I add "Enrolment by request and approval" enrolment method in "Course 1" with:
       | Custom instance name | Request a place in Course 1 |
     And I log out
 

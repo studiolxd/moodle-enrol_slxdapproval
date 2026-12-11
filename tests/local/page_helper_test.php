@@ -92,6 +92,24 @@ final class page_helper_test extends \advanced_testcase {
         $row = page_helper::export_row(reset($rows));
         $this->assertSame(array_keys(page_helper::export_columns()), array_keys($row));
         $this->assertSame(get_string('no'), $row['staff']);
+
+        // Without profile fields configured their columns are not exported; once configured they are,
+        // under the field's own name.
+        $this->assertArrayNotHasKey('nationalid', $row);
+        $this->getDataGenerator()->create_custom_profile_field(
+            ['shortname' => 'passport', 'name' => 'Passport', 'datatype' => 'text']
+        );
+        global $CFG;
+        require_once($CFG->dirroot . '/user/profile/lib.php');
+        profile_save_data((object) ['id' => $user->id, 'profile_field_passport' => 'X1234567']);
+        set_config('nationalidfield', 'passport', 'enrol_slxdapproval');
+        $columns = page_helper::export_columns();
+        $this->assertSame('Passport', $columns['nationalid']);
+        $this->assertArrayNotHasKey('accesstype', $columns);
+        $rows = request::get_requests([]);
+        $row = page_helper::export_row(reset($rows));
+        $this->assertSame(array_keys($columns), array_keys($row));
+        $this->assertSame('X1234567', $row['nationalid']);
     }
 
     /**

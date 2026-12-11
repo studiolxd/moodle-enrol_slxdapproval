@@ -162,10 +162,7 @@ class page_helper {
             'timedecided' => $r->timedecided ? userdate($r->timedecided, get_string('strftimedatetimeshort', 'langconfig')) : '',
             'reason' => $r->reason ?? '',
         ];
-        if (request::get_staff_cohort() === '') {
-            unset($row['staff']);
-        }
-        return $row;
+        return array_intersect_key($row, self::export_columns());
     }
 
     /**
@@ -181,6 +178,14 @@ class page_helper {
         ) {
             // The staff column is only exported when a staff cohort is configured.
             if ($column === 'staff' && request::get_staff_cohort() === '') {
+                continue;
+            }
+            // The profile field columns, only when the field is configured, under the field's own name.
+            if ($column === 'nationalid' || $column === 'accesstype') {
+                $field = request::get_profile_field($column . 'field');
+                if ($field) {
+                    $columns[$column] = format_string($field->name, true, ['context' => \context_system::instance()]);
+                }
                 continue;
             }
             $columns[$column] = get_string('col_' . $column, 'enrol_slxdapproval');

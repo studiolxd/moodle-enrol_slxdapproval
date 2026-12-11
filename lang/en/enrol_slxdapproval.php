@@ -24,8 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['accesstypefield'] = 'Access type profile field';
-$string['accesstypefield_desc'] = 'Short name of the custom profile field where users declare how they access the platform (for example, citizen / staff of the organisation).';
+$string['accesstypefield'] = 'Additional profile field';
+$string['accesstypefield_desc'] = 'Short name of another custom profile field shown to the validators, for example how the person accesses the platform. Leave it empty to hide the column.';
 $string['action_approve'] = 'Approve';
 $string['action_deny'] = 'Deny';
 $string['action_review'] = 'Mark as under review';
@@ -48,7 +48,6 @@ $string['bulkactions_help'] = 'Select one or more requests in the table, choose 
 $string['bulkdone'] = 'Requests updated: {$a}.';
 $string['chooseaction'] = 'Choose...';
 $string['closed'] = 'Requests for this course closed on {$a}.';
-$string['col_accesstype'] = 'Access as';
 $string['col_actor'] = 'By';
 $string['col_applicantcomment'] = 'Applicant comment';
 $string['col_course'] = 'Course';
@@ -58,7 +57,6 @@ $string['col_decidedby'] = 'Decided by';
 $string['col_email'] = 'Email';
 $string['col_fullname'] = 'Applicant';
 $string['col_id'] = 'Request id';
-$string['col_nationalid'] = 'ID number (DNI/NIE)';
 $string['col_newstatus'] = 'New state';
 $string['col_note'] = 'Reason / note';
 $string['col_oldstatus'] = 'Previous state';
@@ -134,8 +132,8 @@ $string['maxplaces_help'] = 'Maximum number of users enrolled through this metho
 $string['maxplaceserror'] = 'The number of places cannot be negative.';
 $string['messageprovider:newrequest'] = 'New enrolment request waiting for validation';
 $string['messageprovider:requestdecision'] = 'Decision on my enrolment request';
-$string['nationalidfield'] = 'ID number profile field';
-$string['nationalidfield_desc'] = 'Short name of the custom profile field with the national ID number (DNI/NIE).';
+$string['nationalidfield'] = 'Identity profile field';
+$string['nationalidfield_desc'] = 'Short name of a custom profile field shown to the validators next to each request and included in the search, for example a national ID number. Leave it empty to hide the column.';
 $string['newrequestbody'] = '{$a->user} has requested a place in the course "{$a->course}".
 
 Comment: {$a->comment}';
@@ -150,7 +148,7 @@ $string['notifyvalidators'] = 'Notify validators';
 $string['notifyvalidators_desc'] = 'Default value for new instances.';
 $string['notifyvalidators_help'] = 'Send a notification to the users that can decide requests (validators) every time a new request arrives.';
 $string['notyetopen'] = 'Requests for this course open on {$a}.';
-$string['pluginname'] = 'Enrolment upon approval';
+$string['pluginname'] = 'Enrolment by request and approval';
 $string['pluginname_desc'] = 'Users request a place in a course and the organisation approves, denies, suspends or reviews each request. Every change is recorded with date, author and reason.';
 $string['privacy:metadata:core_message'] = 'The plugin sends notifications about new requests and about the decisions taken.';
 $string['privacy:metadata:log'] = 'History of the state changes of each enrolment request.';
@@ -189,7 +187,7 @@ $string['requireapproval_desc'] = 'Default value for new instances.';
 $string['requireapproval_help'] = 'If enabled, every request must be approved by a validator before the user is enrolled. If disabled, requests are accepted automatically (and still recorded).';
 $string['resetfilters'] = 'Clear filters';
 $string['search'] = 'Name, email or ID number';
-$string['slxdapproval:config'] = 'Configure enrolment upon approval instances';
+$string['slxdapproval:config'] = 'Configure enrolment by request and approval instances';
 $string['slxdapproval:manage'] = 'Decide enrolment requests (approve, deny, suspend, review)';
 $string['slxdapproval:request'] = 'Request a place in a course';
 $string['slxdapproval:unenrol'] = 'Unenrol users from the course';
