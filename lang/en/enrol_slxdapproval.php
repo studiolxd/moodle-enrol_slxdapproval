@@ -47,6 +47,33 @@ $string['bulkactions'] = 'Decision on the selected requests';
 $string['bulkactions_help'] = 'Select one or more requests in the table, choose the action and write the reason (required to deny; it is sent to the applicant). Requests in a state that does not allow the action are skipped.';
 $string['bulkdone'] = 'Requests updated: {$a}.';
 $string['chooseaction'] = 'Choose...';
+$string['cli_alreadyenabled'] = 'Enrolment plugin enrol_slxdapproval already enabled.';
+$string['cli_capremoved'] = '  removed {$a}';
+$string['cli_contextlevels'] = 'Context levels: {$a}';
+$string['cli_enabled'] = 'Enrolment plugin enrol_slxdapproval enabled.';
+$string['cli_help'] = 'Creates or updates the system role of the enrolment validators.
+
+Options:
+  --shortname=SHORTNAME  Short name of the role (default: validator).
+  --name=NAME            Name of the role when it is created (default: the string validatorrole,
+                         "Enrolment validator").
+  --description=TEXT     Description of the role when it is created (default: the string validatorrole_desc).
+  -e, --enable           Also enable the enrolment plugin enrol_slxdapproval.
+  -a, --assign=USERNAME  Also assign the role to this user in the system context.
+  -h, --help             Print this help.
+
+Example:
+  php enrol/slxdapproval/cli/setup_role.php --enable --assign=jsmith
+  php enrol/slxdapproval/cli/setup_role.php --shortname=enrolvalidator --name="Enrolment validator"';
+$string['cli_invalidshortname'] = 'Invalid --shortname: use letters, digits, hyphens and underscores.';
+$string['cli_mfarecommended'] = 'Recommended: require multi-factor authentication for this role (tool_mfa) before going live
+(Site administration > Plugins > Admin tools > Multi-factor authentication).';
+$string['cli_permissions'] = 'Permissions of \'{$a}\' (system context):';
+$string['cli_roleassigned'] = 'Role assigned to {$a} in the system context.';
+$string['cli_rolecreated'] = 'Role \'{$a->shortname}\' created (id {$a->id}).';
+$string['cli_roleexists'] = 'Role \'{$a->shortname}\' already exists (id {$a->id}): updating its permissions.';
+$string['cli_usercount'] = 'Users with the role: {$a}';
+$string['cli_usernotfound'] = 'User \'{$a}\' not found.';
 $string['closed'] = 'Requests for this course closed on {$a}.';
 $string['col_actor'] = 'By';
 $string['col_applicantcomment'] = 'Applicant comment';

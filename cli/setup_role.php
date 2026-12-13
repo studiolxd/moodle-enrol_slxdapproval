@@ -62,27 +62,13 @@ if ($unrecognized) {
     cli_error(get_string('cliunknowoption', 'admin', implode("\n  ", $unrecognized)));
 }
 if ($options['help']) {
-    echo "Creates or updates the system role of the enrolment validators.
-
-Options:
-  --shortname=SHORTNAME  Short name of the role (default: validator).
-  --name=NAME            Name of the role when it is created (default: the string validatorrole,
-                         \"Enrolment validator\").
-  --description=TEXT     Description of the role when it is created (default: the string validatorrole_desc).
-  -e, --enable           Also enable the enrolment plugin enrol_slxdapproval.
-  -a, --assign=USERNAME  Also assign the role to this user in the system context.
-  -h, --help             Print this help.
-
-Example:
-  php enrol/slxdapproval/cli/setup_role.php --enable --assign=validador
-  php enrol/slxdapproval/cli/setup_role.php --shortname=enrolvalidator --name=\"Enrolment validator\"
-";
+    cli_writeln(get_string('cli_help', 'enrol_slxdapproval'));
     exit(0);
 }
 
 $shortname = clean_param(trim($options['shortname']), PARAM_ALPHANUMEXT);
 if ($shortname === '') {
-    cli_error('Invalid --shortname: use letters, digits, hyphens and underscores.');
+    cli_error(get_string('cli_invalidshortname', 'enrol_slxdapproval'));
 }
 $name = trim($options['name']) !== '' ? trim($options['name']) : get_string('validatorrole', 'enrol_slxdapproval');
 $description = trim($options['description']) !== '' ? trim($options['description'])
@@ -98,11 +84,11 @@ $systemcontext = context_system::instance();
 
 $role = $DB->get_record('role', ['shortname' => $shortname]);
 if ($role) {
-    cli_writeln("Role '{$shortname}' already exists (id {$role->id}): updating its permissions.");
+    cli_writeln(get_string('cli_roleexists', 'enrol_slxdapproval', (object) ['shortname' => $shortname, 'id' => $role->id]));
     $roleid = (int) $role->id;
 } else {
     $roleid = create_role($name, $shortname, $description);
-    cli_writeln("Role '{$shortname}' created (id {$roleid}).");
+    cli_writeln(get_string('cli_rolecreated', 'enrol_slxdapproval', (object) ['shortname' => $shortname, 'id' => $roleid]));
 }
 
 // Only assignable in the system context.
@@ -112,7 +98,7 @@ set_role_contextlevels($roleid, [CONTEXT_SYSTEM]);
 foreach ($DB->get_records('role_capabilities', ['roleid' => $roleid, 'contextid' => $systemcontext->id]) as $rc) {
     if (!in_array($rc->capability, CAPABILITIES)) {
         unassign_capability($rc->capability, $roleid, $systemcontext->id);
-        cli_writeln("  removed {$rc->capability}");
+        cli_writeln(get_string('cli_capremoved', 'enrol_slxdapproval', $rc->capability));
     }
 }
 foreach (CAPABILITIES as $capability) {
@@ -123,9 +109,9 @@ $systemcontext->mark_dirty();
 if ($options['enable']) {
     if (!enrol_is_enabled('slxdapproval')) {
         \core\plugininfo\enrol::enable_plugin('slxdapproval', 1);
-        cli_writeln("Enrolment plugin enrol_slxdapproval enabled.");
+        cli_writeln(get_string('cli_enabled', 'enrol_slxdapproval'));
     } else {
-        cli_writeln("Enrolment plugin enrol_slxdapproval already enabled.");
+        cli_writeln(get_string('cli_alreadyenabled', 'enrol_slxdapproval'));
     }
 }
 
@@ -133,22 +119,22 @@ if ($options['assign'] !== '') {
     $user = $DB->get_record('user', ['username' => core_text::strtolower($options['assign']), 'deleted' => 0,
         'mnethostid' => $CFG->mnet_localhost_id]);
     if (!$user) {
-        cli_error("User '{$options['assign']}' not found.");
+        cli_error(get_string('cli_usernotfound', 'enrol_slxdapproval', $options['assign']));
     }
     role_assign($roleid, $user->id, $systemcontext->id);
-    cli_writeln("Role assigned to {$user->username} in the system context.");
+    cli_writeln(get_string('cli_roleassigned', 'enrol_slxdapproval', $user->username));
 }
 
 cli_writeln('');
-cli_writeln("Permissions of '{$shortname}' (system context):");
+cli_writeln(get_string('cli_permissions', 'enrol_slxdapproval', $shortname));
 foreach ($DB->get_records('role_capabilities', ['roleid' => $roleid, 'contextid' => $systemcontext->id], 'capability') as $rc) {
-    cli_writeln(sprintf('  %-40s %s', $rc->capability, $rc->permission == CAP_ALLOW ? 'allow' : $rc->permission));
+    $permission = $rc->permission == CAP_ALLOW ? get_string('allow', 'core_role') : $rc->permission;
+    cli_writeln(sprintf('  %-40s %s', $rc->capability, $permission));
 }
-cli_writeln("Context levels: " . implode(', ', array_map(
+cli_writeln(get_string('cli_contextlevels', 'enrol_slxdapproval', implode(', ', array_map(
     fn($l) => context_helper::get_level_name($l),
     get_role_contextlevels($roleid)
-)));
-cli_writeln("Users with the role: " . $DB->count_records('role_assignments', ['roleid' => $roleid]));
+))));
+cli_writeln(get_string('cli_usercount', 'enrol_slxdapproval', $DB->count_records('role_assignments', ['roleid' => $roleid])));
 cli_writeln('');
-cli_writeln('Recommended: require multi-factor authentication for this role (tool_mfa) before going live');
-cli_writeln('(Site administration > Plugins > Admin tools > Multi-factor authentication).');
+cli_writeln(get_string('cli_mfarecommended', 'enrol_slxdapproval'));

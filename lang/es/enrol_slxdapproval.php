@@ -47,6 +47,33 @@ $string['bulkactions'] = 'Decisión sobre las solicitudes seleccionadas';
 $string['bulkactions_help'] = 'Marca una o varias solicitudes en la tabla, elige la acción y escribe el motivo (obligatorio para denegar; se envía a la persona solicitante). Las solicitudes cuyo estado no permite la acción se omiten.';
 $string['bulkdone'] = 'Solicitudes actualizadas: {$a}.';
 $string['chooseaction'] = 'Elige...';
+$string['cli_alreadyenabled'] = 'El plugin de matriculación enrol_slxdapproval ya estaba activado.';
+$string['cli_capremoved'] = '  quitado {$a}';
+$string['cli_contextlevels'] = 'Niveles de contexto: {$a}';
+$string['cli_enabled'] = 'Plugin de matriculación enrol_slxdapproval activado.';
+$string['cli_help'] = 'Crea o actualiza el rol de sistema de las personas validadoras de matrículas.
+
+Opciones:
+  --shortname=NOMBRECORTO  Nombre corto del rol (por defecto: validator).
+  --name=NOMBRE            Nombre del rol al crearlo (por defecto: la cadena validatorrole,
+                           "Validador de matrículas").
+  --description=TEXTO      Descripción del rol al crearlo (por defecto: la cadena validatorrole_desc).
+  -e, --enable             Activa también el plugin de matriculación enrol_slxdapproval.
+  -a, --assign=USUARIO     Asigna también el rol a este usuario en el contexto de sistema.
+  -h, --help               Muestra esta ayuda.
+
+Ejemplo:
+  php enrol/slxdapproval/cli/setup_role.php --enable --assign=jsmith
+  php enrol/slxdapproval/cli/setup_role.php --shortname=enrolvalidator --name="Validador de matrículas"';
+$string['cli_invalidshortname'] = '--shortname no válido: usa letras, números, guiones y guiones bajos.';
+$string['cli_mfarecommended'] = 'Recomendado: exige autenticación multifactor para este rol (tool_mfa) antes de ponerlo en producción
+(Administración del sitio > Extensiones > Herramientas de administración > Autenticación multifactor).';
+$string['cli_permissions'] = 'Permisos de \'{$a}\' (contexto de sistema):';
+$string['cli_roleassigned'] = 'Rol asignado a {$a} en el contexto de sistema.';
+$string['cli_rolecreated'] = 'Rol \'{$a->shortname}\' creado (id {$a->id}).';
+$string['cli_roleexists'] = 'El rol \'{$a->shortname}\' ya existe (id {$a->id}): se actualizan sus permisos.';
+$string['cli_usercount'] = 'Usuarios con el rol: {$a}';
+$string['cli_usernotfound'] = 'No se encuentra el usuario \'{$a}\'.';
 $string['closed'] = 'El plazo de solicitud de este curso terminó el {$a}.';
 $string['col_actor'] = 'Realizado por';
 $string['col_applicantcomment'] = 'Comentario de la persona solicitante';

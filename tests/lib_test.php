@@ -209,7 +209,7 @@ final class lib_test extends \advanced_testcase {
         $context = \context_course::instance($course->id);
         $plugin = enrol_get_plugin('slxdapproval');
         $valid = [
-            'name' => 'Matrícula',
+            'name' => 'Staff enrolment',
             'status' => ENROL_INSTANCE_ENABLED,
             'customint1' => 10,
             'customint2' => 1,
@@ -242,7 +242,7 @@ final class lib_test extends \advanced_testcase {
     public function test_enrol_page_hook(): void {
         global $PAGE;
         $this->resetAfterTest();
-        [$course, $instance] = $this->create_course_with_instance(['customtext1' => 'Plazas para el personal de la organización']);
+        [$course, $instance] = $this->create_course_with_instance(['customtext1' => 'Places for the staff of the organisation']);
         $PAGE->set_url(new \moodle_url('/enrol/index.php', ['id' => $course->id]));
         $plugin = enrol_get_plugin('slxdapproval');
 
@@ -254,7 +254,7 @@ final class lib_test extends \advanced_testcase {
         $user = $this->getDataGenerator()->create_user();
         $this->setUser($user);
         $html = $plugin->enrol_page_hook($instance);
-        $this->assertStringContainsString('Plazas para el personal de la organización', $html);
+        $this->assertStringContainsString('Places for the staff of the organisation', $html);
         $this->assertStringContainsString(get_string('requestintro', 'enrol_slxdapproval'), $html);
         $this->assertStringContainsString(get_string('requestplace', 'enrol_slxdapproval'), $html);
 
