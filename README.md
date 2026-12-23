@@ -177,6 +177,10 @@ Other plugins that read these tables should check that they exist (`$DB->get_man
 
 Implements the Privacy API: it exports the person's requests with their history and, if they acted as a validator, the decisions they took. Deleting a person's data deletes their requests and history; in other people's requests that they decided, their identifier is replaced by "System" to keep the traceability. **Deleting a user** deletes their requests and history (data minimisation); deleting a course or the instance deletes its requests.
 
+## Backup and restore
+
+Course backups that include users carry each request with its history; restoring them brings the requests into the restored instance, with the applicants and validators restored with the course (a validator who is not becomes "System"). Restoring into an existing course keeps the requests it already has. Backups without users carry only the instance.
+
 ## Tests
 
 **PHPUnit** (`tests/`; generator in `tests/generator/lib.php`):
@@ -187,6 +191,7 @@ Implements the Privacy API: it exports the person's requests with their history 
 | `lib_test.php` | `enrol_slxdapproval_plugin`: one instance per course, role in `customint3`/`roleid`, defaults, availability (status, dates, places), `can_self_enrol`, instance deletion, form validation, enrolment page and navigation. |
 | `hook_callbacks_test.php` | Suspension, reactivation and removal from outside the plugin; ignored changes; link in the primary navigation. |
 | `observer_test.php` | Deletion of users and courses. |
+| `backup_test.php` | Backup and restore of the requests and their history, with and without users. |
 | `events_test.php` | The six events and their data. |
 | `privacy/provider_test.php` | Privacy API: metadata, contexts, users, export and deletion. |
 | `local/page_helper_test.php` | Filters, parameters, status badges, exports and access control of the pages. |
@@ -200,7 +205,6 @@ Implements the Privacy API: it exports the person's requests with their history 
 
 - One instance per course.
 - Attachments cannot be requested with the application (there is a free comment instead).
-- Restoring a backup does not copy the requests (only the instance and the enrolments).
 
 ## Licence
 

@@ -171,6 +171,10 @@ Otros plugins que lean estas tablas deben comprobar que las tablas existen (`$DB
 
 Implementa la Privacy API: exporta las solicitudes de la persona con su historial y, si actuó como validadora, las decisiones que tomó. Al borrar los datos de una persona se eliminan sus solicitudes e historial; en las solicitudes de otras personas que decidió, su identificador se sustituye por «Sistema» para conservar la trazabilidad. Al **eliminar un usuario** se borran sus solicitudes e historial (minimización de datos); al eliminar un curso o la instancia, sus solicitudes.
 
+## Copias de seguridad
+
+Las copias de seguridad de un curso que incluyen usuarios llevan cada solicitud con su historial; al restaurarlas, las solicitudes pasan a la instancia restaurada, con las personas solicitantes y validadoras restauradas con el curso (quien validó y no lo está queda como «Sistema»). Al restaurar en un curso existente se conservan las solicitudes que ya tiene. Las copias sin usuarios llevan solo la instancia.
+
 ## Pruebas
 
 **PHPUnit** (`tests/`, suite `enrol_slxdapproval_testsuite`; generador en `tests/generator/lib.php`):
@@ -181,6 +185,7 @@ Implementa la Privacy API: exporta las solicitudes de la persona con su historia
 | `lib_test.php` | Clase `enrol_slxdapproval_plugin`: una instancia por curso, rol en `customint3`/`roleid`, valores por defecto, disponibilidad (estado, fechas, plazas), `can_self_enrol`, borrado de instancia, validación del formulario, página de matriculación y navegación. |
 | `hook_callbacks_test.php` | Suspensión, reactivación y baja desde fuera del plugin; cambios ignorados; enlace en la navegación principal. |
 | `observer_test.php` | Borrado de usuarios y cursos. |
+| `backup_test.php` | Copia y restauración de las solicitudes y su historial, con y sin usuarios. |
 | `events_test.php` | Los seis eventos y sus datos. |
 | `privacy/provider_test.php` | Privacy API: metadatos, contextos, usuarios, exportación y borrados. |
 | `local/page_helper_test.php` | Filtros, parámetros, insignias de estado, exportaciones y control de acceso de las páginas. |
@@ -196,7 +201,6 @@ En local (Studio LXD): `slxd-plugin-ci <ruta del plugin> [--behat]`.
 
 - Una instancia por curso.
 - No se puede pedir documentación adjunta en la solicitud (se deja el comentario libre).
-- Las restauraciones de copias de seguridad no copian las solicitudes (solo la instancia y las matrículas).
 
 ## Licencia
 
